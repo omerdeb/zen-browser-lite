@@ -5,6 +5,32 @@
 
 set -euo pipefail
 
+usage() {
+  echo "Usage: $0 [PATH | --uninstall | -h | --help]"
+  echo "  --uninstall  Remove the launcher and keep the Zen Lite profile."
+}
+
+if (( $# > 1 )); then
+  usage >&2
+  exit 2
+fi
+case "${1:-}" in
+  -h|--help) usage; exit 0 ;;
+  --uninstall) : "${HOME:?HOME must be set for uninstall}" ;;
+  -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
+esac
+
+LOCAL_BIN="$HOME/.local/bin"
+APPS_DIR="$HOME/.local/share/applications"
+if [[ "${1:-}" == --uninstall ]]; then
+  rm -f "$LOCAL_BIN/zen-lite" "$APPS_DIR/zen-lite.desktop"
+  for size in 16 32 48 64 128; do
+    rm -f "$HOME/.local/share/icons/hicolor/${size}x${size}/apps/zen-lite.png"
+  done
+  update-desktop-database "$APPS_DIR" 2>/dev/null || true
+  exit 0
+fi
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
@@ -22,14 +48,12 @@ if [[ -z "$BIN" ]]; then
 fi
 
 if [[ -z "$BIN" || ! -x "$BIN" ]]; then
-  echo "Usage: $0 /path/to/zen" >&2
+  usage >&2
   exit 1
 fi
 
 BIN="$(readlink -f "$BIN")"
 BIN_DIR="$(dirname "$BIN")"
-LOCAL_BIN="$HOME/.local/bin"
-APPS_DIR="$HOME/.local/share/applications"
 ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
 mkdir -p "$LOCAL_BIN" "$APPS_DIR" "$ICON_DIR"
 

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -54,6 +55,52 @@ test("Windows, macOS and Linux launchers isolate remoting identity and profile",
       execFileSync("bash", ["-n", abs], { stdio: "pipe" });
     }
   }
+});
+
+test("launcher options leave profiles and unrelated files alone", t => {
+  const home = fs.mkdtempSync(path.join(tmpdir(), "zen-lite-home-"));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  const run = (os, flag) =>
+    execFileSync("bash", [path.join(ROOT, "scripts/launchers/install-" + os + ".sh"), flag], {
+      env: { ...process.env, HOME: home },
+      encoding: "utf8",
+      stdio: "pipe",
+    });
+
+  for (const os of ["linux", "macos"]) {
+    for (const flag of ["-h", "--help"]) {
+      assert.match(run(os, flag), /--uninstall/);
+    }
+    assert.throws(() => run(os, "--unknown"), { status: 2 });
+    assert.deepEqual(fs.readdirSync(home), []);
+  }
+
+  const files = [
+    ".local/bin/zen-lite",
+    ".local/share/applications/zen-lite.desktop",
+    ".local/share/icons/hicolor/128x128/apps/zen-lite.png",
+    "Applications/Zen Browser Lite.app/Contents/MacOS/zen-lite",
+  ];
+  const keep = [
+    ".local/share/zen-lite/profile/prefs.js",
+    "Library/Application Support/Zen Browser Lite/profile/prefs.js",
+    ".local/bin/other",
+  ];
+  for (const file of [...files, ...keep]) {
+    const target = path.join(home, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, "fixture");
+  }
+  const plist = path.join(home, "Applications/Zen Browser Lite.app/Contents/Info.plist");
+  fs.writeFileSync(plist, "<string>unrelated</string>");
+  assert.throws(() => run("macos", "--uninstall"), { status: 1 });
+  fs.writeFileSync(plist, "<string>io.github.m3lonxd.zen-browser-lite</string>");
+  for (const os of ["linux", "macos"]) {
+    run(os, "--uninstall");
+    run(os, "--uninstall");
+  }
+  for (const file of files) assert.ok(!fs.existsSync(path.join(home, file)));
+  for (const file of keep) assert.equal(fs.readFileSync(path.join(home, file), "utf8"), "fixture");
 });
 
 test("GitHub Actions release, CI & watcher workflows use free runners and self-hosted updater", () => {
