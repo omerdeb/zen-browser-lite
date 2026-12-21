@@ -22,7 +22,7 @@
       "release": {
         "displayVersion": "1.25.1b",
         "github": {
-          "repo": "m3lonxd/zen-browser-lite"
+          "repo": "omerdeb/zen-browser-lite"
         },
         "archives": {
           "windows": "windows.mar",
@@ -42,7 +42,7 @@
       "release": {
         "displayVersion": "1.26t",
         "github": {
-          "repo": "m3lonxd/zen-browser-lite"
+          "repo": "omerdeb/zen-browser-lite"
         }
       }
     }

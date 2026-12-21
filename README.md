@@ -15,9 +15,9 @@
 > **Unofficial, non-commercial community fork.** Not affiliated with, endorsed by, or sponsored by the Zen Browser team or Mozilla.
 
 [![Website](https://img.shields.io/badge/website-zenbrowserlite.vercel.app-E37664)](https://zenbrowserlite.vercel.app/)
-[![Zen Lite CI](https://github.com/m3lonxd/zen-browser-lite/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/m3lonxd/zen-browser-lite/actions/workflows/zen-lite-ci.yml)
-[![Cross-Platform Builds](https://github.com/m3lonxd/zen-browser-lite/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/m3lonxd/zen-browser-lite/actions/workflows/zen-lite-release.yml)
-[![Latest Release](https://img.shields.io/github/v/release/m3lonxd/zen-browser-lite?color=E37664&label=release)](https://github.com/m3lonxd/zen-browser-lite/releases/latest)
+[![Zen Lite CI](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-ci.yml)
+[![Cross-Platform Builds](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml/badge.svg)](https://github.com/omerdeb/zen-browser-lite/actions/workflows/zen-lite-release.yml)
+[![Latest Release](https://img.shields.io/github/v/release/omerdeb/zen-browser-lite?color=E37664&label=release)](https://github.com/omerdeb/zen-browser-lite/releases/latest)
 
 Live website & downloads: **[zenbrowserlite.vercel.app](https://zenbrowserlite.vercel.app/)**
 
@@ -27,15 +27,15 @@ Live website & downloads: **[zenbrowserlite.vercel.app](https://zenbrowserlite.v
 
 ## Downloads (Latest Release)
 
-Pre-built cross-platform packages are published on [GitHub Releases](https://github.com/m3lonxd/zen-browser-lite/releases/latest):
+Pre-built cross-platform packages are published on [GitHub Releases](https://github.com/omerdeb/zen-browser-lite/releases/latest):
 
 | Platform | Architecture | Package | Isolated Launcher |
 | --- | --- | --- | --- |
-| Windows | `x86_64` | [zen-lite-win-x86_64-installer.exe](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-installer.exe) · [portable .zip](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-portable.zip) | [install-windows.ps1](scripts/launchers/install-windows.ps1) / [zen-lite.ps1](scripts/launchers/zen-lite.ps1) |
-| macOS | Apple Silicon (`aarch64`) | [zen-lite-macos-aarch64.dmg](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/zen-lite-macos-aarch64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
-| macOS | Intel (`x86_64`) | [zen-lite-macos-x86_64.dmg](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/zen-lite-macos-x86_64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
-| Linux | `x86_64` | [zen-lite-linux-x86_64.tar.xz](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/zen-lite-linux-x86_64.tar.xz) | [install-linux.sh](scripts/launchers/install-linux.sh) |
-| Checksums | All | [SHA256SUMS.txt](https://github.com/m3lonxd/zen-browser-lite/releases/latest/download/SHA256SUMS.txt) | — |
+| Windows | `x86_64` | [zen-lite-win-x86_64-installer.exe](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-installer.exe) · [portable .zip](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-win-x86_64-portable.zip) | [install-windows.ps1](scripts/launchers/install-windows.ps1) / [zen-lite.ps1](scripts/launchers/zen-lite.ps1) |
+| macOS | Apple Silicon (`aarch64`) | [zen-lite-macos-aarch64.dmg](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-aarch64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
+| macOS | Intel (`x86_64`) | [zen-lite-macos-x86_64.dmg](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-macos-x86_64.dmg) | [install-macos.sh](scripts/launchers/install-macos.sh) |
+| Linux | `x86_64` | [zen-lite-linux-x86_64.tar.xz](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/zen-lite-linux-x86_64.tar.xz) | [install-linux.sh](scripts/launchers/install-linux.sh) |
+| Checksums | All | [SHA256SUMS.txt](https://github.com/omerdeb/zen-browser-lite/releases/latest/download/SHA256SUMS.txt) | — |
 
 ---
 
@@ -91,7 +91,7 @@ python3 scripts/bench_memory_compare.py --binary <path-to-zen> --tabs 16 --tab-m
 
 ## Self-Hosted Signed Auto-Updates
 
-- **Own MAR Update Server:** Builds target [`https://zen-updates.nexguard.duckdns.org`](https://zen-updates.nexguard.duckdns.org/health.json) (`surfer.json` `updateHostname`) with static `update.xml` manifests and **4096-bit RSA signed `.mar` archives** ([public_key.der](build/signing/public_key.der)) served from `m3lonxd/zen-browser-lite` GitHub Releases, built & verified by [scripts/zen_lite_mar_release.py](scripts/zen_lite_mar_release.py).
+- **Own MAR Update Server:** Builds target [`https://zen-updates.nexguard.duckdns.org`](https://zen-updates.nexguard.duckdns.org/health.json) (`surfer.json` `updateHostname`) with static `update.xml` manifests and **4096-bit RSA signed `.mar` archives** ([public_key.der](build/signing/public_key.der)) served from `omerdeb/zen-browser-lite` GitHub Releases, built & verified by [scripts/zen_lite_mar_release.py](scripts/zen_lite_mar_release.py).
 - **Low-overhead update prefs:** `app.update.auto: true` and `zen.updates.show-update-notification: true` keep Lite builds updated automatically (without overwriting your separate profile/cookies), while `app.update.background.enabled: false` avoids spawning an idle background updater service when the browser is closed.
 - **Automated upstream tracking:** [.github/workflows/zen-lite-upstream-watch.yml](.github/workflows/zen-lite-upstream-watch.yml) checks `zen-browser/desktop` every 12 hours and opens a sync PR (preserving `public_key.der` and Lite's `surfer.json` update config) or a conflict tracking issue.
 

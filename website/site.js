@@ -4,11 +4,11 @@
 
 (() => {
   const RELEASE_BASE =
-    "https://github.com/m3lonxd/zen-browser-lite/releases/latest/download";
+    "https://github.com/omerdeb/zen-browser-lite/releases/latest/download";
   const LATEST_RELEASE_URL =
-    "https://github.com/m3lonxd/zen-browser-lite/releases/latest";
+    "https://github.com/omerdeb/zen-browser-lite/releases/latest";
   const LATEST_API_URL =
-    "https://api.github.com/repos/m3lonxd/zen-browser-lite/releases/latest";
+    "https://api.github.com/repos/omerdeb/zen-browser-lite/releases/latest";
   const ASSETS = {
     winExe: {
       label: "Windows Kurulum (.exe) İndir",

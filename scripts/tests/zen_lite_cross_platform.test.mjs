@@ -95,8 +95,8 @@ test("surfer.json and public_key.der bind updates to Zen Browser Lite self-hoste
     fs.readFileSync(path.join(ROOT, "surfer.json"), "utf8")
   );
   assert.equal(surfer.updateHostname, "zen-updates.nexguard.duckdns.org");
-  assert.equal(surfer.brands.release.release.github.repo, "m3lonxd/zen-browser-lite");
-  assert.equal(surfer.brands.twilight.release.github.repo, "m3lonxd/zen-browser-lite");
+  assert.equal(surfer.brands.release.release.github.repo, "omerdeb/zen-browser-lite");
+  assert.equal(surfer.brands.twilight.release.github.repo, "omerdeb/zen-browser-lite");
 
   const derBytes = fs.readFileSync(path.join(ROOT, "build/signing/public_key.der"));
   const sha256 = crypto.createHash("sha256").update(derBytes).digest("hex");

@@ -90,8 +90,8 @@ jobs:
 
           p = Path("surfer.json")
           data = json.loads(p.read_text(encoding="utf-8"))
-          data["brands"]["release"]["release"]["github"] = {"repo": "m3lonxd/zen-browser-lite"}
-          data["brands"]["twilight"]["release"]["github"] = {"repo": "m3lonxd/zen-browser-lite"}
+          data["brands"]["release"]["release"]["github"] = {"repo": "omerdeb/zen-browser-lite"}
+          data["brands"]["twilight"]["release"]["github"] = {"repo": "omerdeb/zen-browser-lite"}
           data["updateHostname"] = "zen-updates.nexguard.duckdns.org"
           p.write_text(json.dumps(data, indent=2), encoding="utf-8")
           PY_EOF
@@ -110,7 +110,7 @@ jobs:
 
           ### Preserved Lite Configuration
           - \`build/signing/public_key.der\` preserved (SHA-256: \`${POST_PUBKEY_SHA}\`)
-          - \`surfer.json\` keeps \`updateHostname: \"zen-updates.nexguard.duckdns.org\"\` and \`github.repo: \"m3lonxd/zen-browser-lite\"\`
+          - \`surfer.json\` keeps \`updateHostname: \"zen-updates.nexguard.duckdns.org\"\` and \`github.repo: \"omerdeb/zen-browser-lite\"\`
 
           ### Next Steps
           1. Wait for **Zen Lite CI** checks on this PR to pass.
