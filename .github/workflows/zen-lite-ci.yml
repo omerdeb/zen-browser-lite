@@ -47,6 +47,22 @@ jobs:
       - name: Check ffprefs builder crate
         run: cargo check --manifest-path tools/ffprefs/Cargo.toml
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test MAR release tooling
+        run: python -m unittest scripts/tests/test_zen_lite_mar_release.py -v
+
+      - name: Check launcher and MAR shell syntax
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          for script in scripts/launchers/*.sh scripts/mar_*.sh; do
+            bash -n "$script"
+          done
+
       - name: Run Zen Lite Node & cross-platform tests
         run: node --test scripts/tests/zen_lite_unloader.test.mjs scripts/tests/zen_lite_tokens.test.mjs scripts/tests/zen_lite_cross_platform.test.mjs
 
