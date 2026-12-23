@@ -5,6 +5,42 @@
 
 set -euo pipefail
 
+usage() {
+  echo "Usage: $0 [PATH | --uninstall | -h | --help]"
+  echo "  --uninstall  Remove the launcher and keep the Zen Lite profile."
+}
+
+if (( $# > 1 )); then
+  usage >&2
+  exit 2
+fi
+case "${1:-}" in
+  -h|--help) usage; exit 0 ;;
+  --uninstall) : "${HOME:?HOME must be set for uninstall}" ;;
+  -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
+esac
+
+APP_BUNDLE="$HOME/Applications/Zen Browser Lite.app"
+if [[ "${1:-}" == --uninstall ]]; then
+  if [[ -e "$APP_BUNDLE" ]]; then
+    if [[ -L "$APP_BUNDLE" || ! -f "$APP_BUNDLE/Contents/Info.plist" ]] ||
+       ! grep -Fq '<string>io.github.m3lonxd.zen-browser-lite</string>' "$APP_BUNDLE/Contents/Info.plist"; then
+      echo "Refusing to remove an unrecognized app: $APP_BUNDLE" >&2
+      exit 1
+    fi
+    contents="$APP_BUNDLE/Contents"
+    for dir in "$contents" "$contents/MacOS" "$contents/Resources"; do
+      if [[ -L "$dir" ]]; then
+        echo "Refusing to uninstall through a symlink: $dir" >&2
+        exit 1
+      fi
+    done
+    rm -f "$contents/MacOS/zen-lite" "$contents/Resources/zen-lite.icns" "$contents/Info.plist"
+    rmdir "$contents/MacOS" "$contents/Resources" "$contents" "$APP_BUNDLE" 2>/dev/null || true
+  fi
+  exit 0
+fi
+
 TARGET_APP="${1:-}"
 if [[ -z "$TARGET_APP" ]]; then
   for candidate in \
@@ -20,12 +56,11 @@ if [[ -z "$TARGET_APP" ]]; then
 fi
 
 if [[ -z "$TARGET_APP" || ! -x "$TARGET_APP/Contents/MacOS/zen" ]]; then
-  echo "Usage: $0 /Applications/Zen.app" >&2
+  usage >&2
   echo "Could not find a valid Zen.app bundle containing Contents/MacOS/zen." >&2
   exit 1
 fi
 
-APP_BUNDLE="$HOME/Applications/Zen Browser Lite.app"
 MACOS_DIR="$APP_BUNDLE/Contents/MacOS"
 RES_DIR="$APP_BUNDLE/Contents/Resources"
 mkdir -p "$MACOS_DIR" "$RES_DIR"
@@ -42,6 +77,12 @@ for icns in \
 done
 if [[ -n "$SOURCE_ICON" ]]; then
   cp "$SOURCE_ICON" "$RES_DIR/$ICON_NAME"
+fi
+
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$TARGET_APP/Contents/Info.plist" 2>/dev/null ||
+  defaults read "$TARGET_APP/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null || true)"
+if [[ ! "$VERSION" =~ ^[0-9][a-zA-Z0-9.+_-]*$ ]]; then
+  VERSION="0.0.0"
 fi
 
 cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
@@ -64,7 +105,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<EOF
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.25.1b</string>
+  <string>$VERSION</string>
   <key>LSMinimumSystemVersion</key>
   <string>11.0</string>
   <key>NSHighResolutionCapable</key>
